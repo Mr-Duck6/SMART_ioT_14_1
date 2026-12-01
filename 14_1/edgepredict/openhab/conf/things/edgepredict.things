@@ -1,0 +1,30 @@
+Bridge mqtt:broker:localBroker "Local Mosquitto" [
+    host="mosquitto",
+    port=1883,
+    secure=false,
+    clientID="edgepredict-openhab"
+] {
+    Thing topic universalProcess "Universal Process Simulator" {
+        Channels:
+            Type number : processValue "Process value" [
+                stateTopic="edgepredict/telemetry",
+                transformationPattern="JSONPATH:$.process_value"
+            ]
+            Type number : targetValue "Target value" [
+                stateTopic="edgepredict/telemetry",
+                transformationPattern="JSONPATH:$.target_value"
+            ]
+            Type number : simulatorControl "Simulator control feedback" [
+                stateTopic="edgepredict/telemetry",
+                transformationPattern="JSONPATH:$.control_output"
+            ]
+            Type string : sensorQuality "Sensor quality" [
+                stateTopic="edgepredict/telemetry",
+                transformationPattern="JSONPATH:$.sensor_quality"
+            ]
+            Type number : controlCommand "Control command" [
+                commandTopic="edgepredict/control",
+                formatBeforePublish="%s"
+            ]
+    }
+}

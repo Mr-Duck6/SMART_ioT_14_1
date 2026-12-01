@@ -1,0 +1,12 @@
+Strategies {
+    everyMinute : "0 * * * * ?"
+    default = everyChange
+}
+
+Items {
+    ProcessValue, TargetValue, NormalizedValue, ProcessMean, ProcessTrend,
+    Prediction, PredictionError, MAE, RMSE, ControlOutput,
+    AdaptiveThreshold, LearningRate, ControllerGain,
+    TrainingSamples, OutlierCount, ModelVersion, RetrainingCount :
+        strategy = everyChange, everyMinute
+}

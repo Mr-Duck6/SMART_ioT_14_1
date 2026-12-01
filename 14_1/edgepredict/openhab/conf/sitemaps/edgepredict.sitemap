@@ -1,0 +1,31 @@
+sitemap edgepredict label="EdgePredict - Predictive Controller" {
+    Frame label="Live process" {
+        Text item=ProcessValue label="Current process value [%.2f]"
+        Text item=TargetValue label="Target value [%.2f]"
+        Text item=Prediction label="Predicted value [%.2f]"
+        Text item=ControlOutput label="Controller output [%.3f]"
+        Text item=SimulatorControlFeedback label="Simulator feedback [%.3f]"
+        Text item=ControllerMode label="Controller mode [%s]"
+        Text item=SensorQuality label="Sensor quality [%s]"
+    }
+    Frame label="Preprocessing and features" {
+        Text item=NormalizedValue label="Normalized value [%.3f]"
+        Text item=ProcessMean label="Moving mean [%.2f]"
+        Text item=ProcessTrend label="Trend [%.4f]"
+        Text item=TrainingSamples label="Training samples [%d]"
+        Text item=OutlierCount label="Rejected outliers [%d]"
+        Text item=AnomalyStatus label="Anomaly status [%s]"
+    }
+    Frame label="Model performance" {
+        Text item=PredictionError label="Last prediction error [%.3f]"
+        Text item=MAE label="MAE [%.3f]"
+        Text item=RMSE label="RMSE [%.3f]"
+        Text item=ModelVersion label="Model version [%d]"
+        Text item=RetrainingCount label="Retraining events [%d]"
+    }
+    Frame label="Self-tuning parameters" {
+        Text item=AdaptiveThreshold label="Adaptive threshold [%.3f]"
+        Text item=LearningRate label="Learning rate [%.3f]"
+        Text item=ControllerGain label="Controller gain [%.4f]"
+    }
+}

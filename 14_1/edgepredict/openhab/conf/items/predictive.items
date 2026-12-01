@@ -1,0 +1,38 @@
+
+Number ProcessValue "Process value [%.2f]" {
+    channel="mqtt:topic:localBroker:universalProcess:processValue"
+}
+Number TargetValue "Target value [%.2f]" {
+    channel="mqtt:topic:localBroker:universalProcess:targetValue"
+}
+Number SimulatorControlFeedback "Simulator control feedback [%.3f]" {
+    channel="mqtt:topic:localBroker:universalProcess:simulatorControl"
+}
+String SensorQuality "Sensor quality [%s]" {
+    channel="mqtt:topic:localBroker:universalProcess:sensorQuality"
+}
+Number ControlOutput "Control output [%.3f]" {
+    channel="mqtt:topic:localBroker:universalProcess:controlCommand"
+}
+
+
+Number NormalizedValue "Normalized value [%.3f]"
+Number ProcessMean "Moving mean [%.2f]"
+Number ProcessTrend "Trend [%.4f]"
+Number TrainingSamples "Training samples [%d]"
+Number OutlierCount "Rejected outliers [%d]"
+String AnomalyStatus "Anomaly status [%s]"
+
+
+Number Prediction "Predicted process value [%.2f]"
+Number PredictionError "Prediction error [%.3f]"
+Number MAE "Model MAE [%.3f]"
+Number RMSE "Model RMSE [%.3f]"
+Number ModelVersion "Model version [%d]"
+Number RetrainingCount "Retraining events [%d]"
+
+
+Number AdaptiveThreshold "Adaptive error threshold [%.3f]"
+Number LearningRate "Learning rate [%.3f]"
+Number ControllerGain "Controller gain [%.4f]"
+String ControllerMode "Controller mode [%s]"

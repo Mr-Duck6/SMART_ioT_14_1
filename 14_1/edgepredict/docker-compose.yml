@@ -1,0 +1,60 @@
+﻿services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: edgepredict-mosquitto
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1884:1883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config:ro
+      - mosquitto_data:/mosquitto/data
+    networks:
+      - edge_net
+
+  openhab:
+    image: openhab/openhab:4.3.6
+    container_name: edgepredict-openhab
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    ports:
+      - "8080:8080"
+      - "8443:8443"
+    environment:
+      USER_ID: "1000"
+      GROUP_ID: "1000"
+      CRYPTO_POLICY: "unlimited"
+      EXTRA_JAVA_OPTS: "-Duser.timezone=Europe/Kyiv"
+    volumes:
+      - ./openhab/conf:/openhab/conf
+      - openhab_userdata:/openhab/userdata
+      - openhab_addons:/openhab/addons
+    networks:
+      - edge_net
+
+  simulator:
+    build:
+      context: ./simulator
+    container_name: edgepredict-simulator
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    environment:
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+      MQTT_TOPIC_PREFIX: edgepredict
+      SAMPLE_INTERVAL: "2"
+      INITIAL_VALUE: "50"
+      TARGET_VALUE: "65"
+    networks:
+      - edge_net
+
+networks:
+  edge_net:
+    driver: bridge
+
+volumes:
+  mosquitto_data:
+  openhab_userdata:
+  openhab_addons:
+
