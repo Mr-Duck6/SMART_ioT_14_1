@@ -84,3 +84,6 @@ docker compose logs -f mosquitto
 6. Перевірити адаптацію AdaptiveThreshold, LearningRate та ControllerGain.
 7. Переконатися, що RRD4J зберігає історичні числові значення.
 8. Зафіксувати скриншоти Dashboard та логів.
+
+## ШІ
+ШІ під час виконання завдання не використовувався. 
